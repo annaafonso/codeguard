@@ -23,7 +23,7 @@ Para ver funcionando: abra o `index.html` no navegador (duplo clique), clique em
 | Parte | Responsável | Arquivos |
 |---|---|---|
 | 1. Base e integração | Integrante 1 | `engine.js`, `ui.js`, `index.html`, `style.css`, `README.md` |
-| 2. Regras Python e PHP | Integrante 2 | `js/regras/python.js`, `js/regras/php.js`, exemplos `.py` e `.php` |
+| 2. Regras Python e PHP | Elaine de Castro Freire | `js/regras/python.js`, `js/regras/php.js`, exemplos `.py` e `.php` |
 | 3. Regras JavaScript | Integrante 3 | `js/regras/javascript.js`, exemplos `.js` / `.jsx` |
 | 4. Relatório, filtros e Sobre | Integrante 4 | `js/relatorio.js`, seção "Impressão" do `style.css`, aba Sobre no `index.html`, função `achadosVisiveis()` no `ui.js` |
 
@@ -93,7 +93,7 @@ Confirmem com o professor se ele usa a versão 2021 ou a 2025 e padronizem.
 
 ---
 
-## Parte 2: Regras Python e PHP (Integrante 2)
+## Parte 2: Regras Python e PHP (Elaine de Castro Freire)
 
 **Arquivos:** `js/regras/python.js`, `js/regras/php.js`, `exemplos/app_vulneravel.py`, `exemplos/app_corrigido.py`, `exemplos/login_vulneravel.php`, `exemplos/login_corrigido.php` (pode criar outros exemplos com `_vulneravel` / `_corrigido` no nome).
 
