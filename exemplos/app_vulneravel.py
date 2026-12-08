@@ -2,6 +2,7 @@
 # As credenciais abaixo são falsas.
 from flask import Flask, request
 import sqlite3
+import hashlib, os, pickle, requests, yaml
 
 app = Flask(__name__)
 SECRET_KEY = "minha-chave-super-secreta"
@@ -25,5 +26,14 @@ def buscar_produto():
     return str(cursor.fetchall())
 
 
+def exemplos_inseguros(host, texto, conteudo, senha, url):
+    os.system("ping -c 1 " + host)
+    eval(texto)
+    pickle.loads(conteudo)
+    yaml.load(conteudo)
+    hashlib.md5(senha.encode())
+    requests.get(url, verify=False)
+
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", debug=True)

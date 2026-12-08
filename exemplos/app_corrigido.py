@@ -2,6 +2,8 @@
 import os
 from flask import Flask, request
 import sqlite3
+import ast, json, subprocess, requests, yaml
+from werkzeug.security import generate_password_hash
 
 app = Flask(__name__)
 SECRET_KEY = os.environ["SECRET_KEY"]
@@ -25,5 +27,14 @@ def buscar_produto():
     return str(cursor.fetchall())
 
 
+def exemplos_seguros(host, texto, conteudo, senha, url):
+    subprocess.run(["ping", "-c", "1", host])
+    ast.literal_eval(texto)
+    json.loads(conteudo)
+    yaml.safe_load(conteudo)
+    generate_password_hash(senha)
+    requests.get(url, timeout=5)
+
+
 if __name__ == "__main__":
-    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
+    app.run(host="127.0.0.1", debug=os.environ.get("FLASK_DEBUG") == "1")
