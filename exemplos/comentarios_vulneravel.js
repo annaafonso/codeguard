@@ -9,3 +9,8 @@ function mostrarComentario(comentario) {
 function calcular(expressao) {
   return eval(expressao);
 }
+
+function saudar() {
+  const nome = new URLSearchParams(location.search).get("nome");
+  document.write("<h1>Olá, " + nome + "</h1>");
+}
