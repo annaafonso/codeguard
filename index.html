@@ -110,10 +110,45 @@
     <!-- =========================== ABA SOBRE ========================== -->
     <section id="aba-sobre" class="painel" role="tabpanel">
       <div class="cartao texto">
-        <!-- PARTE 4: completar este texto -->
         <h2>Sobre o CodeGuard</h2>
-        <p>O CodeGuard é uma ferramenta de <strong>análise estática</strong>: ele lê o código como texto e procura padrões inseguros por meio de regras simples. Ele não executa o código e não envia nada para servidores.</p>
-        <p><em>(Texto em construção: objetivo, linguagens suportadas, como funcionam as regras, limitações e evolução futura.)</em></p>
+
+        <h3>Objetivo</h3>
+        <p>O CodeGuard apoia a <strong>revisão de código orientada à segurança</strong>. Ele aponta padrões inseguros comuns em arquivos ou trechos de código, explica o risco de cada um e sugere uma correção. A ideia é servir como uma primeira revisão, simples e explicável, para equipes que ainda não usam ferramentas maduras de análise estática.</p>
+
+        <h3>Linguagens suportadas</h3>
+        <ul>
+          <li><strong>Python</strong> (scripts, Flask)</li>
+          <li><strong>JavaScript</strong> (navegador, Node.js, React e React Native)</li>
+          <li><strong>PHP</strong></li>
+        </ul>
+        <p>Algumas regras, como a de segredos no código, valem para todas as linguagens.</p>
+
+        <h3>Como funcionam as regras</h3>
+        <p>Cada regra tem um identificador, uma <strong>expressão regular</strong> que descreve o padrão inseguro, uma severidade (alta, média ou baixa), a categoria do <strong>OWASP Top 10 (2021)</strong>, uma descrição do problema e uma recomendação de correção. O CodeGuard lê o código linha por linha e, quando uma linha combina com o padrão, registra um achado. As regras podem ser ligadas ou desligadas na aba <strong>Regras</strong>. Para ignorar uma linha específica, basta incluir o comentário <code>codeguard-ignore</code> nela.</p>
+
+        <h3>Análise estática e análise dinâmica</h3>
+        <p>A <strong>análise estática</strong> (SAST), usada pelo CodeGuard, examina o código-fonte sem executá-lo. Ela encontra problemas cedo, ainda durante o desenvolvimento, e mostra a linha exata. A <strong>análise dinâmica</strong> (DAST) testa a aplicação em funcionamento, enviando requisições e observando as respostas. Ela encontra problemas de configuração e de execução, mas não aponta onde eles estão no código. As duas abordagens se complementam.</p>
+
+        <h3>Privacidade</h3>
+        <p>Toda a análise acontece no navegador. O código não é enviado para nenhum servidor. A própria interface exibe o código analisado com <code>textContent</code>, nunca com <code>innerHTML</code>, para não ficar vulnerável a XSS ao mostrar código de terceiros.</p>
+
+        <h3>Limitações</h3>
+        <ul>
+          <li><strong>Falsos positivos:</strong> uma linha pode combinar com o padrão sem ser realmente perigosa, por exemplo quando o valor nunca vem do usuário.</li>
+          <li><strong>Falsos negativos:</strong> um problema escrito de forma diferente da prevista na regra não é detectado.</li>
+          <li><strong>Análise linha a linha:</strong> um comando quebrado em várias linhas pode escapar das regras.</li>
+          <li><strong>Sem fluxo de dados:</strong> a ferramenta não acompanha o caminho de uma variável, então não sabe se um valor veio da entrada do usuário ou se foi validado antes.</li>
+          <li>Um relatório sem achados <strong>não garante</strong> que o código é seguro.</li>
+        </ul>
+
+        <h3>Evolução futura</h3>
+        <ul>
+          <li>Análise pela <strong>árvore sintática (AST)</strong>, entendendo a estrutura do código em vez de só o texto.</li>
+          <li>Análise de fluxo de dados (<em>taint analysis</em>) para saber se a entrada do usuário chega a um ponto perigoso.</li>
+          <li>Integração com o <strong>GitHub</strong>, analisando um repositório ou um pull request.</li>
+          <li>Uso em <strong>pipeline de CI</strong> (GitHub Actions, GitLab CI), barrando código com achados de severidade alta.</li>
+          <li>Mais linguagens e mais regras, além de regras personalizadas criadas pela própria equipe.</li>
+        </ul>
       </div>
     </section>
   </main>

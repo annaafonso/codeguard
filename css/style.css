@@ -97,6 +97,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 24px 32px; }
 }
 .cartao h2 { margin-top: 0; font-size: 1.1rem; }
 .cartao.texto { max-width: 800px; }
+.cartao.texto h3 { font-size: 1rem; color: var(--primaria); margin: 22px 0 6px; }
 .grade-2 { display: grid; grid-template-columns: 1fr 1.4fr; gap: 20px; }
 .ajuda { color: var(--suave); font-size: 0.88rem; }
 .mono { font-family: var(--mono); font-size: 0.85rem; }
@@ -203,7 +204,8 @@ textarea {
 .cartao-resumo.arquivos { border-left-color: var(--suave); }
 
 .filtros:empty { display: none; }
-.filtros { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.filtros { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.filtro { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--suave); }
 
 .grade-resultados { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; align-items: start; }
 .grade-resultados > *, .grade-2 > * { min-width: 0; }
@@ -271,4 +273,29 @@ textarea {
 }
 
 /* ---------- Impressão (PARTE 4) ---------- */
-/* @media print { ... } */
+/* Na impressão aparecem só o resumo e a lista de achados (respeitando os filtros). */
+@media print {
+  body { background: #fff; }
+  .topo, .abas, .rodape, .acoes, .mensagem, #detalhe-achado, #sem-resultados { display: none !important; }
+
+  /* Mostra a aba Resultados mesmo se a impressão foi pedida na aba Relatório */
+  .painel { display: none !important; }
+  #aba-resultados { display: block !important; }
+  #aba-resultados::before {
+    content: "Relatório CodeGuard";
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primaria);
+    margin-bottom: 12px;
+  }
+
+  main { max-width: none; padding: 0; }
+  .grade-resultados { display: block; }
+  .filtros select { border: none; appearance: none; font-weight: 600; }
+  .achado { break-inside: avoid; cursor: default; box-shadow: none !important; }
+  .achado-trecho { white-space: pre-wrap; word-break: break-all; }
+
+  /* Mantém as cores dos selos e cartões no PDF */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
