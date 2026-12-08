@@ -130,6 +130,7 @@ $("botao-analisar").addEventListener("click", () => {
 
   estado.resultado = CodeGuard.analisarArquivos(entradas);
   estado.selecionado = null;
+  prepararFiltros();
 
   const { achados, ignorados } = estado.resultado;
   let msg = `${achados.length} achado(s) em ${estado.resultado.arquivos.length} arquivo(s).`;
@@ -142,12 +143,56 @@ $("botao-analisar").addEventListener("click", () => {
 
 /* ----------------------- Aba Resultados --------------------------- */
 
-/**
- * Devolve os achados que devem aparecer na lista.
- * PARTE 4: aplicar aqui os filtros escolhidos em #filtros.
- */
+/* ---------- Filtros (PARTE 4) ---------- */
+
+// Valor escolhido em cada filtro ("" quer dizer "todos")
+const filtros = { severidade: "", linguagem: "", arquivo: "" };
+
+/** Cria um seletor de filtro com rótulo. opcoes = [[valor, texto], ...] */
+function criarFiltro(chave, rotulo, opcoes) {
+  const caixa = el("label", "filtro");
+  caixa.appendChild(el("span", null, rotulo));
+  const seletor = el("select");
+  [["", "Todos"], ...opcoes].forEach(([valor, texto]) => {
+    const opcao = el("option", null, texto); // textContent: nome de arquivo não vira HTML
+    opcao.value = valor;
+    seletor.appendChild(opcao);
+  });
+  seletor.addEventListener("change", () => {
+    filtros[chave] = seletor.value;
+    desenharListaAchados();
+  });
+  caixa.appendChild(seletor);
+  return caixa;
+}
+
+/** Monta os filtros de acordo com o resultado da última análise. */
+function prepararFiltros() {
+  const area = $("filtros");
+  area.replaceChildren();
+  filtros.severidade = filtros.linguagem = filtros.arquivo = "";
+
+  const r = estado.resultado;
+  if (!r || !r.achados.length) return; // sem achados, não há o que filtrar
+
+  const severidades = CodeGuard.SEVERIDADES.map((s) => [s, NOME_SEVERIDADE[s]]);
+  const linguagens = [...new Set(r.arquivos.map((f) => f.linguagem))].map((l) => [l, CodeGuard.LINGUAGENS[l]]);
+  const arquivos = r.arquivos.map((f) => [f.nome, f.nome]);
+
+  area.appendChild(criarFiltro("severidade", "Severidade", severidades));
+  area.appendChild(criarFiltro("linguagem", "Linguagem", linguagens));
+  area.appendChild(criarFiltro("arquivo", "Arquivo", arquivos));
+}
+
+/** Devolve os achados que passam nos filtros escolhidos. */
 function achadosVisiveis() {
-  return estado.resultado ? estado.resultado.achados : [];
+  if (!estado.resultado) return [];
+  return estado.resultado.achados.filter(
+    (a) =>
+      (!filtros.severidade || a.severidade === filtros.severidade) &&
+      (!filtros.linguagem || a.linguagem === filtros.linguagem) &&
+      (!filtros.arquivo || a.arquivo === filtros.arquivo)
+  );
 }
 
 function desenharResultados() {
@@ -189,7 +234,10 @@ function desenharListaAchados() {
   const achados = achadosVisiveis();
 
   if (!achados.length) {
-    lista.appendChild(el("li", "vazio", "Nenhum padrão inseguro encontrado pelas regras ativas. 🎉"));
+    const texto = estado.resultado && estado.resultado.achados.length
+      ? "Nenhum achado com os filtros escolhidos."
+      : "Nenhum padrão inseguro encontrado pelas regras ativas. 🎉";
+    lista.appendChild(el("li", "vazio", texto));
     return;
   }
 
