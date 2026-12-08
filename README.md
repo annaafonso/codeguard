@@ -33,6 +33,6 @@ codeguard/
 ## Equipe
 
 - (nome) – Base e integração
-- (nome) – Regras Python e PHP
+- Elaine de Castro Freire – Regras Python e PHP
 - (nome) – Regras JavaScript / React Native
 - (nome) – Relatório, filtros e documentação
