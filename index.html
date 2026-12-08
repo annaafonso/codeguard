@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeGuard – Revisão de Código Seguro</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <span class="logo" aria-hidden="true">🛡️</span>
+      <div>
+        <h1>CodeGuard</h1>
+        <p>Apoio à revisão de código orientada à segurança</p>
+      </div>
+    </div>
+    <span class="selo-privacidade" title="Nenhum código é enviado a servidores">🔒 Análise 100% no navegador</span>
+  </header>
+
+  <nav class="abas" role="tablist">
+    <button class="aba ativa" data-aba="analisar" role="tab">Analisar</button>
+    <button class="aba" data-aba="resultados" role="tab">Resultados <span id="contador-achados" class="contador" hidden>0</span></button>
+    <button class="aba" data-aba="regras" role="tab">Regras</button>
+    <button class="aba" data-aba="relatorio" role="tab">Relatório</button>
+    <button class="aba" data-aba="sobre" role="tab">Sobre</button>
+  </nav>
+
+  <main>
+    <!-- ========================= ABA ANALISAR ========================= -->
+    <section id="aba-analisar" class="painel ativo" role="tabpanel">
+      <div class="grade-2">
+        <div class="cartao">
+          <h2>1. Enviar arquivos</h2>
+          <label id="zona-upload" class="zona-upload">
+            <input type="file" id="entrada-arquivos" multiple accept=".py,.js,.jsx,.mjs,.cjs,.ts,.tsx,.php">
+            <strong>Arraste arquivos aqui</strong>
+            <span>ou clique para escolher (.py, .js, .jsx, .ts, .php)</span>
+          </label>
+          <ul id="lista-arquivos" class="lista-arquivos"></ul>
+        </div>
+
+        <div class="cartao">
+          <h2>2. Ou colar um trecho</h2>
+          <div class="linha-controles">
+            <label for="seletor-linguagem">Linguagem:</label>
+            <select id="seletor-linguagem">
+              <option value="auto">Detectar automaticamente</option>
+            </select>
+            <button id="botao-exemplo" class="botao secundario" type="button">Carregar exemplo</button>
+          </div>
+          <textarea id="entrada-codigo" spellcheck="false" placeholder="Cole aqui o código a ser analisado..."></textarea>
+        </div>
+      </div>
+
+      <div class="acoes">
+        <button id="botao-limpar" class="botao secundario" type="button">Limpar</button>
+        <button id="botao-analisar" class="botao primario" type="button">Analisar código</button>
+      </div>
+      <p id="mensagem-analisar" class="mensagem" role="status"></p>
+    </section>
+
+    <!-- ======================== ABA RESULTADOS ======================== -->
+    <section id="aba-resultados" class="painel" role="tabpanel">
+      <div id="sem-resultados" class="vazio">Nenhuma análise feita ainda. Vá até a aba <strong>Analisar</strong>.</div>
+
+      <div id="area-resultados" hidden>
+        <div id="resumo" class="resumo"></div>
+
+        <!-- PARTE 4: filtros por severidade, linguagem e arquivo entram aqui -->
+        <div id="filtros" class="filtros"></div>
+
+        <div class="grade-resultados">
+          <ul id="lista-achados" class="lista-achados"></ul>
+          <aside id="detalhe-achado" class="detalhe">
+            <p class="vazio">Clique em um achado para ver os detalhes.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== ABA REGRAS ========================== -->
+    <section id="aba-regras" class="painel" role="tabpanel">
+      <div class="cartao">
+        <h2>Catálogo de regras</h2>
+        <p class="ajuda">Estas são todas as regras que o CodeGuard aplica. Cada uma procura um padrão de texto (expressão regular) no código.</p>
+        <table class="tabela-regras">
+          <thead>
+            <tr><th>Ativa</th><th>ID</th><th>Regra</th><th>Linguagens</th><th>Severidade</th><th>OWASP</th></tr>
+          </thead>
+          <tbody id="corpo-regras"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================= ABA RELATÓRIO ======================== -->
+    <section id="aba-relatorio" class="painel" role="tabpanel">
+      <div class="cartao">
+        <h2>Exportar relatório</h2>
+        <p class="ajuda">Gere um relatório da última análise para entregar ou arquivar.</p>
+        <div class="acoes esquerda">
+          <button id="botao-json" class="botao secundario" type="button">Baixar JSON</button>
+          <button id="botao-html" class="botao secundario" type="button">Baixar HTML</button>
+          <button id="botao-imprimir" class="botao secundario" type="button">Imprimir / PDF</button>
+        </div>
+        <p id="mensagem-relatorio" class="mensagem" role="status"></p>
+      </div>
+    </section>
+
+    <!-- =========================== ABA SOBRE ========================== -->
+    <section id="aba-sobre" class="painel" role="tabpanel">
+      <div class="cartao texto">
+        <!-- PARTE 4: completar este texto -->
+        <h2>Sobre o CodeGuard</h2>
+        <p>O CodeGuard é uma ferramenta de <strong>análise estática</strong>: ele lê o código como texto e procura padrões inseguros por meio de regras simples. Ele não executa o código e não envia nada para servidores.</p>
+        <p><em>(Texto em construção: objetivo, linguagens suportadas, como funcionam as regras, limitações e evolução futura.)</em></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">Projeto Integrador – Segurança Aplicada e Privacidade · Trilha 2: Revisão de Código Seguro</footer>
+
+  <!-- Ordem importa: motor → regras → relatório → interface -->
+  <script src="js/engine.js"></script>
+  <script src="js/regras/gerais.js"></script>
+  <script src="js/regras/python.js"></script>
+  <script src="js/regras/php.js"></script>
+  <script src="js/regras/javascript.js"></script>
+  <script src="js/relatorio.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

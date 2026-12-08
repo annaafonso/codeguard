@@ -1,0 +1,274 @@
+/* =====================================================================
+ * CodeGuard - Estilos                    (PARTE 1; Parte 4 pode refinar)
+ * ===================================================================== */
+
+:root {
+  --fundo: #f4f6f9;
+  --cartao: #ffffff;
+  --texto: #1f2933;
+  --suave: #616e7c;
+  --borda: #dde3ea;
+  --primaria: #1f4e79;
+  --primaria-clara: #e8f0f8;
+  --alta: #c62828;
+  --alta-fundo: #fdecea;
+  --media: #b26a00;
+  --media-fundo: #fff4e0;
+  --baixa: #1565c0;
+  --baixa-fundo: #e7f0fb;
+  --ok: #2e7d32;
+  --mono: "Consolas", "Fira Code", "Courier New", monospace;
+  --raio: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+/* ---------- Topo e abas ---------- */
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 32px;
+  background: var(--primaria);
+  color: #fff;
+}
+.marca { display: flex; align-items: center; gap: 12px; }
+.logo { font-size: 2rem; }
+.marca h1 { margin: 0; font-size: 1.5rem; }
+.marca p { margin: 0; opacity: 0.85; font-size: 0.9rem; }
+.selo-privacidade {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+.abas {
+  display: flex;
+  gap: 4px;
+  padding: 0 32px;
+  background: #fff;
+  border-bottom: 1px solid var(--borda);
+  overflow-x: auto;
+}
+.aba {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 14px 18px;
+  font-size: 0.95rem;
+  color: var(--suave);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.aba:hover { color: var(--primaria); }
+.aba.ativa { color: var(--primaria); border-bottom-color: var(--primaria); font-weight: 600; }
+.contador {
+  background: var(--alta);
+  color: #fff;
+  border-radius: 10px;
+  padding: 0 7px;
+  font-size: 0.75rem;
+  margin-left: 4px;
+}
+
+main { max-width: 1200px; margin: 0 auto; padding: 24px 32px; }
+.painel { display: none; }
+.painel.ativo { display: block; }
+
+.rodape { text-align: center; color: var(--suave); font-size: 0.8rem; padding: 24px; }
+
+/* ---------- Componentes gerais ---------- */
+.cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 20px;
+}
+.cartao h2 { margin-top: 0; font-size: 1.1rem; }
+.cartao.texto { max-width: 800px; }
+.grade-2 { display: grid; grid-template-columns: 1fr 1.4fr; gap: 20px; }
+.ajuda { color: var(--suave); font-size: 0.88rem; }
+.mono { font-family: var(--mono); font-size: 0.85rem; }
+.vazio { color: var(--suave); text-align: center; padding: 32px; }
+.mensagem { color: var(--suave); min-height: 1.5em; }
+
+.botao {
+  border: 1px solid var(--primaria);
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.botao.primario { background: var(--primaria); color: #fff; }
+.botao.primario:hover { filter: brightness(1.15); }
+.botao.secundario { background: #fff; color: var(--primaria); }
+.botao.secundario:hover { background: var(--primaria-clara); }
+.acoes { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.acoes.esquerda { justify-content: flex-start; }
+
+.selo {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.selo.alta { background: var(--alta-fundo); color: var(--alta); }
+.selo.media { background: var(--media-fundo); color: var(--media); }
+.selo.baixa { background: var(--baixa-fundo); color: var(--baixa); }
+
+.etiqueta {
+  font-size: 0.75rem;
+  background: var(--primaria-clara);
+  color: var(--primaria);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.etiqueta.alerta { background: var(--media-fundo); color: var(--media); }
+
+/* ---------- Aba Analisar ---------- */
+.zona-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 160px;
+  border: 2px dashed var(--borda);
+  border-radius: var(--raio);
+  color: var(--suave);
+  cursor: pointer;
+  text-align: center;
+  padding: 16px;
+}
+.zona-upload:hover, .zona-upload.arrastando { border-color: var(--primaria); background: var(--primaria-clara); }
+.zona-upload input { display: none; }
+.zona-upload strong { color: var(--texto); }
+
+.lista-arquivos { list-style: none; padding: 0; margin: 12px 0 0; }
+.lista-arquivos li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--borda);
+}
+.nome-arquivo { font-family: var(--mono); font-size: 0.85rem; flex: 1; overflow-wrap: anywhere; }
+.botao-remover { background: none; border: none; font-size: 1.2rem; color: var(--suave); cursor: pointer; }
+.botao-remover:hover { color: var(--alta); }
+
+.linha-controles { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+select { padding: 7px; border: 1px solid var(--borda); border-radius: 6px; font-size: 0.9rem; }
+textarea {
+  width: 100%;
+  min-height: 280px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 12px;
+  resize: vertical;
+  tab-size: 4;
+}
+
+/* ---------- Aba Resultados ---------- */
+.resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.cartao-resumo {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-left: 5px solid var(--primaria);
+  border-radius: var(--raio);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+}
+.cartao-resumo strong { font-size: 1.7rem; line-height: 1.1; }
+.cartao-resumo span { color: var(--suave); font-size: 0.85rem; }
+.cartao-resumo.alta { border-left-color: var(--alta); }
+.cartao-resumo.media { border-left-color: var(--media); }
+.cartao-resumo.baixa { border-left-color: var(--baixa); }
+.cartao-resumo.arquivos { border-left-color: var(--suave); }
+
+.filtros:empty { display: none; }
+.filtros { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+
+.grade-resultados { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; align-items: start; }
+.grade-resultados > *, .grade-2 > * { min-width: 0; }
+.lista-achados { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.achado {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 12px 14px;
+  cursor: pointer;
+}
+.achado:hover { border-color: var(--primaria); }
+.achado.selecionado { border-color: var(--primaria); box-shadow: 0 0 0 2px var(--primaria-clara); }
+.achado-topo { display: flex; align-items: center; gap: 10px; }
+.achado-topo h3 { margin: 0; font-size: 1.1rem; }
+.achado-local { color: var(--suave); font-size: 0.8rem; margin: 4px 0; }
+.achado-trecho {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  background: var(--fundo);
+  padding: 6px 8px;
+  border-radius: 6px;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.detalhe {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 18px;
+  position: sticky;
+  top: 16px;
+}
+.detalhe h4 { margin: 18px 0 4px; font-size: 0.95rem; color: var(--primaria); }
+.detalhe p { margin: 0; }
+
+.codigo {
+  background: #1e2430;
+  color: #e6e9ef;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  border-radius: 8px;
+  padding: 10px 0;
+  overflow-x: auto;
+  margin: 12px 0 0;
+}
+.codigo .linha { display: block; padding: 0 12px; white-space: pre; }
+.codigo .linha.destaque { background: rgba(198, 40, 40, 0.35); border-left: 3px solid #ff6b6b; padding-left: 9px; }
+.codigo .numero { display: inline-block; width: 3ch; margin-right: 12px; text-align: right; color: #7b8494; user-select: none; }
+.codigo.corrigido { padding: 10px 12px; white-space: pre-wrap; border-left: 3px solid #66bb6a; }
+
+/* ---------- Aba Regras ---------- */
+.tabela-regras { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.tabela-regras th, .tabela-regras td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+.tabela-regras th { color: var(--suave); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+.tabela-regras .ajuda { margin-top: 2px; }
+
+/* ---------- Telas pequenas ---------- */
+@media (max-width: 800px) {
+  main, .topo, .abas { padding-left: 16px; padding-right: 16px; }
+  .grade-2, .grade-resultados { grid-template-columns: 1fr; }
+  .detalhe { position: static; }
+}
+
+/* ---------- Impressão (PARTE 4) ---------- */
+/* @media print { ... } */
