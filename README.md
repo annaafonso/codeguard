@@ -32,7 +32,7 @@ codeguard/
 
 ## Equipe
 
-- (nome) – Base e integração
+- Anna Luisa Antony Afonso – Base e integração
 - Elaine de Castro Freire – Regras Python e PHP
-- (nome) – Regras JavaScript / React Native
-- (nome) – Relatório, filtros e documentação
+- Raissa Clara Teixeira Brasil – Regras JavaScript / React Native
+- Manuela Figueira Batista – Relatório, filtros e documentação
