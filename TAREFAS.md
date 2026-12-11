@@ -1,7 +1,5 @@
 # CodeGuard: divisão de tarefas
 
-**Prazo interno para cada parte:** ____/____ (combinar no grupo)
-
 ## Situação atual
 
 A **Parte 1 (base)** está pronta e funcionando:
@@ -22,14 +20,14 @@ Para ver funcionando: abra o `index.html` no navegador (duplo clique), clique em
 
 | Parte | Responsável | Arquivos |
 |---|---|---|
-| 1. Base e integração | Integrante 1 | `engine.js`, `ui.js`, `index.html`, `style.css`, `README.md` |
+| 1. Base e integração | Anna Luisa Antony Afonso | `engine.js`, `ui.js`, `index.html`, `style.css`, `README.md` |
 | 2. Regras Python e PHP | Elaine de Castro Freire | `js/regras/python.js`, `js/regras/php.js`, exemplos `.py` e `.php` |
-| 3. Regras JavaScript | Integrante 3 | `js/regras/javascript.js`, exemplos `.js` / `.jsx` |
-| 4. Relatório, filtros e Sobre | Integrante 4 | `js/relatorio.js`, seção "Impressão" do `style.css`, aba Sobre no `index.html`, função `achadosVisiveis()` no `ui.js` |
+| 3. Regras JavaScript | Raissa Clara Teixeira Brasil | `js/regras/javascript.js`, exemplos `.js` / `.jsx` |
+| 4. Relatório, filtros e Sobre | Manuela Figueira Batista | `js/relatorio.js`, seção "Impressão" do `style.css`, aba Sobre no `index.html`, função `achadosVisiveis()` no `ui.js` |
 
 ---
 
-## Parte 1: Base e integração (Integrante 1)
+## Parte 1: Base e integração (Anna Luisa Antony Afonso)
 
 O código-base já está feito. Daqui em diante:
 
@@ -117,7 +115,7 @@ Sugestões para PHP:
 
 ---
 
-## Parte 3: Regras JavaScript / Node / React / React Native (Integrante 3)
+## Parte 3: Regras JavaScript / Node / React / React Native (Raissa Clara Teixeira Brasil)
 
 **Arquivos:** `js/regras/javascript.js`, `exemplos/comentarios_vulneravel.js`, `exemplos/comentarios_corrigido.js` (pode criar outros, por exemplo `server_vulneravel.js`, `app_mobile_vulneravel.jsx` e os respectivos `_corrigido`).
 
@@ -139,7 +137,7 @@ Sugestões para React Native (ligação com Segurança de Aplicações **Móveis
 
 ---
 
-## Parte 4: Relatório, filtros e aba Sobre (Integrante 4)
+## Parte 4: Relatório, filtros e aba Sobre (Manuela Figueira Batista)
 
 **Arquivos:** `js/relatorio.js`, final do `css/style.css` (seção "Impressão"), aba Sobre no `index.html`, e a função `achadosVisiveis()` no `js/ui.js`.
 
